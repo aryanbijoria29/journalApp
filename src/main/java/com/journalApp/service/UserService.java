@@ -32,19 +32,24 @@ public class UserService {
     }
 
     public boolean saveNewUser(User user) {
-        try {
-            user.setPassword(passwordEncoder.encode(user.getPassword()));
-            user.setRoles(Arrays.asList("USER"));
-            userRepo.save(user);
-            return true;
-        } catch (Exception e) {
-              log.error("Exception h bhai, {} ke liye ", user.getUserName(), e);
-              log.info("Exception h bhai");
-              log.warn("Exception h bhai");
-              log.debug("Exception h bhai");
-              log.trace("Exception h bhai");
-            return false;
-        }
+//        try {
+//            user.setPassword(passwordEncoder.encode(user.getPassword()));
+//            user.setRoles(Arrays.asList("USER"));
+//            userRepo.save(user);
+//            return true;
+//        } catch (Exception e) {
+//              log.error("Exception h bhai, {} ke liye ", user.getUserName(), e);
+//              log.info("Exception h bhai");
+//              log.warn("Exception h bhai");
+//              log.debug("Exception h bhai");
+//              log.trace("Exception h bhai");
+//            return false;
+//        }
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        user.setRoles(Arrays.asList("USER"));
+        userRepo.save(user);
+        return true;
+
     }
 
     public void saveAdmin(User user) {
